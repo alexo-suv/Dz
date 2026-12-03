@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дневник программиста</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Дневник программиста</h1>
+    <h2>Записи</h2>
+    {% for note in notes %}
+    <div class="note">
+        <h3>{{ note.title }}</h3>
+        {% if note.subtitle %}
+        <p class="subtitle">{{ note.subtitle }}</p>
+        {% endif %}
+        <p>{{ note.text }}</p>
+    </div>
+    {% endfor %}
+    <h2>Добавить запись</h2>
+    <form method="POST" action="{{ url_for('add_note') }}">
+        <input type="text" name="title" placeholder="Заголовок" required>
+        <input type="text" name="subtitle" placeholder="Подзаголовок">
+        <textarea name="text" placeholder="Текст записи" required></textarea>
+        <button type="submit">Добавить</button>
+    </form>
+    <a href="{{ url_for('index') }}">На главную</a>
+</body>
+</html>
