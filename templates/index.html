@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дневник программиста</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Дневник программиста</h1>
+    <p>Приложение-блог с сохранением записей в базу данных.</p>
+    <a href="{{ url_for('notes_page') }}">Перейти к дневнику</a>
+</body>
+</html>
